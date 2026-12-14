@@ -1,0 +1,77 @@
+/* Techno Vision: an architect's site plan. Drafting film, graphite linework, cobalt markers,
+   wide lettering. One idea: the hero has the apps' time of day slider, so visitors can move the sun. */
+:root {
+  --bg: #f4f5f2;
+  --text: #24282b;
+  --muted: #565d63;
+  --cobalt: #2747d6;
+  --accent: var(--cobalt);
+  --focus: var(--cobalt);
+  --line: rgba(36, 40, 43, .16);
+  --deep: #24282b;
+  --deep-muted: #c3c8cc;
+  --display: "Archivo", system-ui, sans-serif;
+  --display-settings: "wdth" 125;
+  --display-weight: 500;
+}
+
+.project h2 { letter-spacing: -.01em; font-size: 1.8rem; }
+
+.plan { position: relative; margin: 0 var(--pad); border: 1.5px solid var(--text); }
+.photo { position: relative; }
+.photo img {
+  display: block; width: 100%; height: auto;
+  filter: brightness(var(--sun, 1)) saturate(var(--sat, 1));
+}
+
+/* Time of day: a warm wash for golden hour, a blue one for night. script.js sets the four values. */
+.shade, .shade::after { position: absolute; inset: 0; pointer-events: none; }
+.shade {
+  background: linear-gradient(rgb(255 150 70 / var(--warm, 0)), rgb(255 105 40 / calc(var(--warm, 0) * .5)));
+  mix-blend-mode: soft-light;
+}
+.shade::after { content: ""; background: rgb(40 62 170 / var(--night, 0)); mix-blend-mode: multiply; }
+
+.clock {
+  position: absolute; left: 1.25rem; top: 1.25rem; z-index: 2;
+  display: flex; align-items: center; gap: .75rem; padding: .55rem .9rem;
+  background: #fff; border: 1.5px solid var(--text); font-size: .9rem;
+}
+.clock[hidden] { display: none; }
+.clock span { color: var(--muted); }
+.clock input { width: 11rem; accent-color: var(--cobalt); }
+.clock output { font-weight: 600; font-variant-numeric: tabular-nums; min-width: 2.9rem; }
+
+/* Title block, as on a drawing sheet */
+.titleblock {
+  position: absolute; right: 1.25rem; bottom: 1.25rem; z-index: 2;
+  display: grid; grid-template-columns: 1fr auto; max-width: 30rem;
+  background: #fff; border: 1.5px solid var(--text);
+}
+.titleblock > * { padding: .7rem 1rem; }
+.titleblock h1 {
+  grid-column: 1 / -1; border-bottom: 1.5px solid var(--text);
+  font-variation-settings: "wdth" 125; font-weight: 600;
+  font-size: clamp(1.5rem, 2.6vw, 2.3rem); line-height: 1.1; letter-spacing: -.01em;
+}
+.titleblock p { font-size: .9rem; color: var(--muted); line-height: 1.4; }
+.titleblock p + p { border-left: 1.5px solid var(--text); white-space: nowrap; }
+.titleblock b { display: block; color: var(--text); font-weight: 600; }
+
+.hero { padding-bottom: 1rem; }
+.play { --play: var(--cobalt); }
+
+@media (max-width: 860px) {
+  .titleblock { position: static; max-width: none; border: 0; border-top: 1.5px solid var(--text); }
+  .clock { left: .6rem; top: .6rem; padding: .35rem .6rem; gap: .5rem; font-size: .8rem; }
+  .clock input { width: 7.5rem; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17191b; --text: #e2e4e1; --muted: #a5aaae; --cobalt: #8399ff; --paper: #1e2124;
+    --accent: #8399ff; --focus: #e2e4e1; --line: rgba(226, 228, 225, .16);
+    --deep: #212427; --deep-text: #e2e4e1; --deep-muted: #a5aaae;
+  }
+  .titleblock, .clock { background: var(--paper); }
+}

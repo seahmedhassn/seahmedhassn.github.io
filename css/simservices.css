@@ -1,0 +1,84 @@
+/* Simservices: overcast sea, steel wire rope, rescue orange. One idea: the hoist cable. */
+:root {
+  --bg: #e3e7ea;
+  --text: #0f2a3a;
+  --muted: #4f6272;
+  --accent: #ff5a1f;
+  --focus: #0f2a3a;
+  --display: "Archivo", system-ui, sans-serif;
+  --display-settings: "wdth" 70;
+  --rope:
+    repeating-linear-gradient(-60deg, rgba(255,255,255,.35) 0 1.5px, transparent 1.5px 4px),
+    linear-gradient(90deg, #4c5963 0%, #a9b4bb 35%, #6e7b84 60%, #2f3a42 100%);
+
+  /* Hero crop: the image is 2000x1121 (1.784:1) shown in a wider band.
+     --cx/--cy are where the hoist leaves the helicopter, as fractions of the band. */
+  --band: 2.75;
+  --cx: 53.2%;
+  --cy: 0.395;
+  --drop: 5rem;
+}
+
+.hero { position: relative; container-type: inline-size; }
+.hero .top { position: absolute; inset: 0 0 auto; }
+
+.hero-shot { aspect-ratio: var(--band); overflow: hidden; }
+.hero-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+
+.cable {
+  position: absolute; z-index: 2;
+  left: var(--cx);
+  top: calc(var(--top-h, 0px) + 100cqw / var(--band) * var(--cy));
+  height: calc(100cqw / var(--band) * (1 - var(--cy)) + var(--drop) - 4.2rem);
+  width: 4px; margin-left: -2px;
+  background: var(--rope);
+  border-radius: 2px;
+  clip-path: inset(0 -1.5rem -4rem -1.5rem);
+  animation: lower 1.3s cubic-bezier(.45, 0, .2, 1) .3s both;
+}
+/* Swivel, eye and latch in steel; the hook in rescue orange. Shank sits at x=12 of 24, centred on the cable. */
+.hook {
+  position: absolute; left: 50%; top: 100%;
+  width: 2.1rem; height: 3.5rem; margin-left: -1.05rem;
+  overflow: visible;
+}
+
+.hero-text { display: grid; grid-template-columns: var(--cx) minmax(0, 1fr); padding: var(--drop) 0 5rem 0; }
+.title {
+  grid-column: 2; grid-row: 1;
+  font-variation-settings: "wdth" 62; font-weight: 850;
+  font-size: clamp(3.4rem, 8.2vw, 9.5rem);
+  line-height: .86; letter-spacing: -.01em;
+  text-transform: uppercase;
+  padding-right: var(--pad);
+  margin-left: -.06em; /* put the first letter's left stroke under the cable */
+  animation: arrive .6s ease-out 1.4s both;
+}
+.title span { display: block; }
+.intro { grid-column: 1; grid-row: 1; padding: .4rem 3.5rem 0 var(--pad); max-width: calc(36rem + var(--pad)); }
+.intro .meta { margin-bottom: 1.25rem; }
+.intro .summary { font-size: 1.3rem; line-height: 1.45; font-weight: 500; }
+
+@keyframes lower { from { clip-path: inset(0 -1.5rem 100% -1.5rem); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(-.3em); } }
+
+/* The same rope runs down the project list as a spine */
+.projects { position: relative; padding-left: calc(var(--pad) + 2.5rem); }
+.projects::before {
+  content: ""; position: absolute; top: 0; bottom: 4rem;
+  left: calc(var(--pad) - 1px); width: 4px; background: var(--rope); border-radius: 2px;
+}
+
+@media (max-width: 760px) {
+  :root { --band: 1.784; --cy: .38; --drop: 4.25rem; --top-h: var(--nav-h, 5.4rem); }
+  .hero .top { position: static; }
+  .hero-text { padding-bottom: 3rem; }
+  .title { font-size: 7.8vw; }
+  .intro { grid-column: 1 / -1; grid-row: 2; padding: 2.5rem var(--pad) 0; max-width: none; }
+  .intro .summary { font-size: 1.15rem; }
+  .projects { padding-left: calc(var(--pad) + 1.5rem); }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0e1a22; --text: #e3e9ed; --muted: #9fb0bc; --accent: #ff6a33; --focus: #e3e9ed; }
+}

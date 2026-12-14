@@ -1,0 +1,81 @@
+/* Creative Motion: a transit map. White paper, thick route lines, stations as rings.
+   Teal is the city-to-street route of the transport twin; violet is the streaming route. */
+:root {
+  --bg: #f3f5f6;
+  --text: #14232b;
+  --muted: #51626c;
+  --teal: #00808a;
+  --violet: #6b4fa0;
+  --accent: var(--teal);
+  --focus: var(--teal);
+  --line: rgba(20, 35, 43, .14);
+  --deep: #14232b;
+  --deep-muted: #b9c6cc;
+  --display: "IBM Plex Sans Arabic", "Archivo", system-ui, sans-serif;
+  --display-settings: normal;
+  --display-weight: 700;
+}
+
+.hero { padding: 0 0 4rem; }
+.hero-head { padding: 4rem var(--pad) 3.5rem; display: grid; gap: 1rem; }
+.hero h1 {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(2.8rem, 6.5vw, 6.5rem); line-height: 1; letter-spacing: -.015em;
+  max-width: 12em;
+}
+
+/* Route diagram: a thick line with ring stations. Horizontal by default. */
+.route {
+  --c: var(--teal);
+  position: relative;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+  padding: 0 var(--pad);
+  font-family: var(--display);
+}
+.route::before {
+  content: ""; position: absolute; left: var(--pad); right: var(--pad); top: 2.85rem;
+  height: 10px; border-radius: 5px; background: var(--c);
+}
+.route li { position: relative; display: grid; grid-template-rows: 2.2rem 1.7rem auto; justify-items: start; }
+.route li::before {
+  content: ""; grid-row: 2; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  background: var(--bg); border: 5px solid var(--c); position: relative; z-index: 1;
+}
+.route li:first-child::before, .route li:last-child::before { width: 2.1rem; height: 2.1rem; margin-top: -.2rem; border-width: 6px; }
+.route b { grid-row: 3; font-weight: 600; line-height: 1.25; padding-top: .7rem; max-width: 9rem; }
+.route small { grid-row: 1; align-self: end; color: var(--muted); font-size: .85rem; font-family: "Archivo", sans-serif; }
+.route li:nth-child(even) b { grid-row: 1; align-self: end; padding: 0 0 .5rem; }
+.route li:nth-child(even) small { grid-row: 3; align-self: start; padding-top: .7rem; }
+
+/* Vertical route for the streaming path, with a description at each station */
+.route--down { --c: var(--violet); grid-auto-flow: row; padding: 0; }
+.route--down::before { left: .8rem; right: auto; top: .9rem; bottom: .9rem; width: 10px; height: auto; }
+.route--down li { grid-template-rows: none; grid-template-columns: 2.6rem 1fr; column-gap: 1rem; padding-bottom: 1.4rem; }
+.route--down li::before { grid-row: 1 / 3; grid-column: 1; }
+.route--down li:first-child::before, .route--down li:last-child::before { margin: -.2rem 0 0 -.2rem; }
+.route--down li b, .route--down li:nth-child(even) b { grid-column: 2; grid-row: 1; padding: 0; max-width: none; align-self: start; font-size: 1.1rem; }
+.route--down li span { grid-column: 2; grid-row: 2; color: var(--muted); font-family: "Archivo", sans-serif; }
+
+.project--pipe .figures dd { color: var(--violet); }
+.play { --play: var(--teal); }
+
+@media (max-width: 860px) {
+  /* The city route turns vertical on narrow screens too */
+  .route:not(.route--down) { grid-auto-flow: row; }
+  .route:not(.route--down)::before { left: calc(var(--pad) + .8rem); right: auto; top: 1rem; bottom: 1rem; width: 10px; height: auto; }
+  .route:not(.route--down) li,
+  .route:not(.route--down) li:nth-child(even) { grid-template-rows: none; grid-template-columns: 2.6rem 1fr; column-gap: 1rem; align-items: center; padding-bottom: 1.1rem; }
+  .route:not(.route--down) li::before { grid-row: 1; grid-column: 1; }
+  .route:not(.route--down) li b,
+  .route:not(.route--down) li:nth-child(even) b { grid-row: 1; grid-column: 2; padding: 0; max-width: none; }
+  .route:not(.route--down) li small,
+  .route:not(.route--down) li:nth-child(even) small { grid-row: 2; grid-column: 2; padding: 0; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10191e; --text: #e4ecef; --muted: #a3b3ba; --teal: #2fb3bd; --violet: #a68ee0;
+    --accent: #2fb3bd; --focus: #e4ecef; --line: rgba(228, 236, 239, .14);
+    --deep: #18242b; --deep-text: #e4ecef; --deep-muted: #a3b3ba;
+  }
+}
