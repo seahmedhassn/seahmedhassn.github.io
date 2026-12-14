@@ -102,6 +102,9 @@ a:hover { text-decoration-thickness: 4px; }
 .vids { display: grid; gap: .6rem; grid-template-columns: 1fr 1fr; }
 .vids .yt:first-child { grid-column: 1 / -1; }
 .vids--1 { grid-template-columns: 1fr; }
+.vids--2 .yt:first-child { grid-column: auto; }
+.vids--3 { grid-template-columns: repeat(3, 1fr); }
+.vids--3 .yt:first-child { grid-column: auto; }
 
 .yt {
   position: relative; display: block; width: 100%; padding: 0; border: 0;

@@ -1,10 +1,11 @@
-// Load a YouTube player only when someone asks for it, so a page doesn't pull in every player up front.
-document.querySelectorAll('.yt[data-id]').forEach(btn => {
+// Load a player (YouTube, or Drive and Facebook through data-src) only when someone asks for it,
+// so a page doesn't pull in every player up front.
+document.querySelectorAll('.yt[data-id], .yt[data-src]').forEach(btn => {
   btn.addEventListener('click', () => {
     const box = document.createElement('div');
     box.className = btn.className;
     const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.id}?autoplay=1&rel=0`;
+    f.src = btn.dataset.src || `https://www.youtube-nocookie.com/embed/${btn.dataset.id}?autoplay=1&rel=0`;
     f.title = btn.getAttribute('aria-label').replace(/^[^:]+: /, '');
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
