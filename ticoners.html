@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Games and AR for kids at Ticoners, Ahmed Hassn</title>
+<meta name="description" content="AR flashcard apps for children and a multiplayer mobile game Ahmed Hassn's team built at Ticoners in Unity and Unreal Engine.">
+<link rel="alternate" hreflang="en" href="https://seahmedhassn.github.io/ticoners.html">
+<link rel="alternate" hreflang="de" href="https://seahmedhassn.github.io/de/ticoners.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/ticoners.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="table">
+  <nav class="top" aria-label="Main">
+    <a class="mark" href="index.html">Ahmed Hassn</a>
+    <ul>
+      <li><a href="simservices.html">Simservices</a></li>
+      <li><a href="creative-motion.html">Creative Motion</a></li>
+      <li><a href="techno-vision.html">Techno Vision</a></li>
+      <li><a href="ticoners.html" aria-current="page">Ticoners</a></li>
+      <li><a href="#contact">Contact</a></li>
+    <li><a href="de/ticoners.html" hreflang="de" lang="de">Deutsch</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Games and AR for kids</h1>
+      <p class="meta"><b>Ticoners, Cairo</b> Unreal Engine developer from Feb 2020, then Unreal Engine and Unity team lead from Jun 2020 to May 2021</p>
+    </div>
+    <ul class="deck" data-toggle-group aria-label="The three AR flashcard apps">
+      <li>
+        <button class="card" aria-expanded="false" aria-controls="b-jungle">
+          <img src="Images/web/ticoners_jungle_icon.jpg" width="190" height="190" alt="">Jungle
+        </button>
+        <p class="bubble" id="b-jungle">Animals with real sounds and animation. <a href="https://www.youtube.com/watch?v=izRM2ONdyQg">Watch the demo</a></p>
+      </li>
+      <li>
+        <button class="card" aria-expanded="false" aria-controls="b-alpha">
+          <img src="Images/web/ticoners_alphabet_icon.jpg" width="190" height="190" alt="">Alphabets
+        </button>
+        <p class="bubble" id="b-alpha">Letters in English, Arabic and French, each with a 3D object and spoken sound. <a href="https://www.youtube.com/watch?v=cNu1BnJa02g">Watch the demo</a></p>
+      </li>
+      <li>
+        <button class="card" aria-expanded="false" aria-controls="b-space">
+          <img src="Images/web/ticoners_space_icon.jpg" width="190" height="190" alt="">Space
+        </button>
+        <p class="bubble" id="b-space">Planets and their orbits, explored by pointing a phone at a card. <a href="https://www.youtube.com/watch?v=hNVyeS81gl4">Watch the demo</a></p>
+      </li>
+    </ul>
+  </header>
+</div>
+
+<main id="main">
+  <section class="about" aria-label="Role">
+    <p class="meta"><b>What I did there</b> Led the Unreal and Unity team</p>
+    <div>
+      <p class="summary">I led the team that made our multiplayer mobile games and AR apps, and ran the optimisation work for low and mid-range phones with Mali, Adreno and PowerVR GPUs. <a href="https://apkpure.com/developer/Ticoners%20for%20information%20technology">Our published games are on APKPure.</a></p>
+      <ul class="duties">
+        <li>Supervised the engineers building multiplayer VR games, interactive virtual expos and digital spaces for companies.</li>
+        <li>Built client-server and dedicated-server multiplayer on AWS, covering matchmaking and state sync.</li>
+        <li>Wrote C# in Unity and C++ and Blueprints in Unreal, and optimised the 3D assets in Blender.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="projects">
+    <article class="project">
+      <div class="project-text">
+        <h2>AR flashcard games</h2>
+        <p>Point a phone at a printed card and a 3D animal, letter or planet appears, speaking English, Arabic or French. All three apps hold 60&nbsp;fps on phones.</p>
+        <p>In Jungle, card tracking runs on a background thread, the update loops allocate nothing so garbage collection never stalls a frame, and stripping unused shaders cut the download by 45%. Alphabets pools its 3D letters so they swap without a hitch. Space uses single-pass atmosphere shaders so cheaper GPUs keep up.</p>
+        <p class="stack">Unity, C#, Vuforia, AR Foundation</p>
+      </div>
+      <div class="shots shots--grid">
+        <img src="Images/web/fe6a5b5b-70b1-4910-aa78-293f11e079ad_1.jpg" width="1589" height="861" loading="lazy" alt="A 3D lion rising out of a flashcard held in a hand">
+        <img src="Images/web/27e959a9-42ad-4e9d-b785-9e855d134e5b_1.jpg" width="1569" height="887" loading="lazy" alt="A phone showing an AR scene over a stack of Ticoners card boxes">
+        <img src="Images/web/fe6a5b5b-70b1-4910-aa78-293f11e079ad_3.jpg" width="1583" height="621" loading="lazy" alt="Hands holding a phone over animal cards on a table">
+      </div>
+    </article>
+  </div>
+
+  <section class="lobby" aria-label="The Winning Warriors">
+    <article class="project">
+      <div class="project-text">
+        <h2>The Winning Warriors</h2>
+        <p>Real-time multiplayer combat between phones, on AWS dedicated servers with client prediction and lag compensation. Players pick from Casanova, Stephanie, Edward, Rayan and Max in a 3D lobby, choose a loadout and matchmake. To fit 2 and 3&nbsp;GB Android phones I batched meshes with HISM, used forward shading and ASTC streaming, scaled resolution to avoid thermal throttling, and delta-compressed UDP packets so the game survives a switch from Wi-Fi to LTE.</p>
+        <dl class="figures">
+          <div><dt>Live ping</dt><dd>about 120&nbsp;ms</dd></div>
+          <div><dt>Runtime memory</dt><dd>under 350&nbsp;MB</dd></div>
+          <div><dt>Draw calls per frame</dt><dd>under 120</dd></div>
+        </dl>
+      </div>
+      <div class="shots">
+        <img src="Images/web/WiningWorieros_3.jpg" width="1600" height="733" loading="lazy" alt="Character select in the lobby, with the five fighters shown at the sides">
+        <img src="Images/web/WiningWorieros_1.jpg" width="1600" height="734" loading="lazy" alt="The lobby with training mode, store and change character buttons">
+      </div>
+    </article>
+  </section>
+</main>
+
+<nav class="pager" aria-label="Other employers">
+  <a href="techno-vision.html"><span>After this</span><b>Techno Vision</b></a>
+  <a class="next" href="index.html"><span>Back to</span><b>All work</b></a>
+</nav>
+
+<footer class="contact" id="contact">
+  <h2>Building a simulator, a digital twin or a real-time 3D product? Write to me.</h2>
+  <a class="email" href="mailto:se.ahmedhassn@email.com">se.ahmedhassn@email.com</a>
+  <ul class="links">
+    <li><a href="https://www.linkedin.com/in/ahmed-hassn-868233107/">LinkedIn</a></li>
+    <li><a href="https://github.com/seahmedhassn">GitHub</a></li>
+  </ul>
+  <p class="small">Düren, North Rhine-Westphalia. &copy; 2026 Ahmed Hassn</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

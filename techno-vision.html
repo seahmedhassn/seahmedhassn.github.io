@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Masterplans you can walk through, Techno Vision, Ahmed Hassn</title>
+<meta name="description" content="Real estate digital twins for tablets and phones, a light rail twin and architectural tours Ahmed Hassn built in Unreal Engine at Techno Vision.">
+<link rel="alternate" hreflang="en" href="https://seahmedhassn.github.io/techno-vision.html">
+<link rel="alternate" hreflang="de" href="https://seahmedhassn.github.io/de/techno-vision.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/techno-vision.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="top" aria-label="Main">
+  <a class="mark" href="index.html">Ahmed Hassn</a>
+  <ul>
+    <li><a href="simservices.html">Simservices</a></li>
+    <li><a href="creative-motion.html">Creative Motion</a></li>
+    <li><a href="techno-vision.html" aria-current="page">Techno Vision</a></li>
+    <li><a href="ticoners.html">Ticoners</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="de/techno-vision.html" hreflang="de" lang="de">Deutsch</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="plan">
+    <div class="photo">
+      <img src="Images/web/technovision_villa.jpg" width="1280" height="720" alt="A family plays in the garden of a modern villa in a Techno Vision real estate twin. The app's time of day slider is at the top.">
+      <div class="shade" aria-hidden="true"></div>
+      <label class="clock" hidden><span>Time of day</span><input type="range" min="360" max="1320" step="10" value="1060"><output>17:40</output></label>
+    </div>
+    <div class="titleblock">
+      <h1>Masterplans you can walk through</h1>
+      <p><b>Techno &lt;Vision&gt;, Giza</b>Senior Unreal Engine developer</p>
+      <p><b>Apr 2021</b>to Mar 2023</p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="about" aria-label="Role">
+    <p class="meta"><b>What I did there</b> Digital twins for real estate and transit</p>
+    <div>
+      <p class="summary">Interactive twins of compounds, masterplans and a light rail line, for sales teams on tablets and for clients in the browser through Pixel Streaming.</p>
+      <ul class="duties">
+        <li>Led development of interactive VR simulations and digital twins, for rescue training as well as property marketing.</li>
+        <li>Set up the Pixel Streaming servers that let clients open heavy 3D masterplans in an ordinary browser on a low-spec machine.</li>
+        <li>Tuned open-world level streaming, LOD hierarchies and shader cost to keep the frame rate stable on every target device.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="projects">
+    <article class="project" id="tablet">
+      <div class="project-text">
+        <h2>Real estate twins that run on a tablet</h2>
+        <p>Sales teams hand buyers a tablet or phone and let them walk a whole compound offline. I wrote the touch controls (pinch zoom, two-finger orbit, a floorplan minimap, tap hotspots) and the live finish and unit pickers. CAD and BIM models were cut down to mobile meshes with baked lightmaps and ASTC textures.</p>
+        <dl class="figures">
+          <div><dt>Frame rate on iOS and Android</dt><dd>60 fps</dd></div>
+          <div><dt>Peak memory</dt><dd>under 400&nbsp;MB</dd></div>
+          <div><dt>Draw calls per frame</dt><dd>under 100</dd></div>
+        </dl>
+      </div>
+      <div class="vids">
+        <button class="yt" data-id="9mSJo6saKeA" aria-label="Play video: mobile real estate tour">
+          <img src="https://i.ytimg.com/vi/9mSJo6saKeA/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+        <button class="yt" data-id="H7_xWeUp3k0" aria-label="Play video: New Capital masterplan on mobile">
+          <img src="https://i.ytimg.com/vi/H7_xWeUp3k0/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+        <button class="yt" data-id="D_-rmRa1JRc" aria-label="Play video: interactive options on mobile">
+          <img src="https://i.ytimg.com/vi/D_-rmRa1JRc/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+      </div>
+    </article>
+
+    <article class="project" id="lrt">
+      <div class="project-text">
+        <h2>Light rail and the New Administrative Capital</h2>
+        <p>A twin of the regional LRT line. It moves between a city-scale view and a single train: car physics, automated station approaches, switch gear and passenger flow, with streaming and LODs that keep the frame rate steady across the whole city.</p>
+        <p class="stack">Unreal Engine, GIS, level streaming, custom shaders</p>
+      </div>
+      <div class="vids vids--1">
+        <button class="yt" data-id="zw-K6CQe-Cg" aria-label="Play video: LRT digital twin">
+          <img src="https://i.ytimg.com/vi/zw-K6CQe-Cg/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+      </div>
+    </article>
+
+    <article class="project" id="tours">
+      <div class="project-text">
+        <h2>Lake-West and other architectural tours</h2>
+        <p>Walkthroughs for developers such as the Lake-West compound in Sheikh Zayed, with a moving sun, swappable interior finishes, masterplan flyovers and MetaHuman guides. Lumen handles the lighting.</p>
+        <p class="stack">UE5, Lumen, ray tracing, MetaHuman</p>
+      </div>
+      <div class="vids">
+        <button class="yt" data-id="NoNnJi4eGPY" aria-label="Play video: Lake-West compound tour">
+          <img src="https://i.ytimg.com/vi/NoNnJi4eGPY/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+        <button class="yt" data-id="FrR3FsioJYw" aria-label="Play video: Techno Vision twins showcase">
+          <img src="https://i.ytimg.com/vi/FrR3FsioJYw/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+        <button class="yt" data-id="qZTstP0c9og" aria-label="Play video: architectural visualization">
+          <img src="https://i.ytimg.com/vi/qZTstP0c9og/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+      </div>
+    </article>
+  </div>
+</main>
+
+<nav class="pager" aria-label="Other employers">
+  <a href="creative-motion.html"><span>After this</span><b>Creative Motion</b></a>
+  <a class="next" href="ticoners.html"><span>Before this</span><b>Ticoners</b></a>
+</nav>
+
+<footer class="contact" id="contact">
+  <h2>Building a simulator, a digital twin or a real-time 3D product? Write to me.</h2>
+  <a class="email" href="mailto:se.ahmedhassn@email.com">se.ahmedhassn@email.com</a>
+  <ul class="links">
+    <li><a href="https://www.linkedin.com/in/ahmed-hassn-868233107/">LinkedIn</a></li>
+    <li><a href="https://github.com/seahmedhassn">GitHub</a></li>
+  </ul>
+  <p class="small">Düren, North Rhine-Westphalia. &copy; 2026 Ahmed Hassn</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
