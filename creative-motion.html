@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Digital twins in the browser at Creative Motion, Ahmed Hassn</title>
+<meta name="description" content="A browser-streamed digital twin of Dubai's public transport, and the pixel streaming setup behind it, built by Ahmed Hassn at Creative Motion.">
+<link rel="alternate" hreflang="en" href="https://seahmedhassn.github.io/creative-motion.html">
+<link rel="alternate" hreflang="de" href="https://seahmedhassn.github.io/de/creative-motion.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/creative-motion.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="top" aria-label="Main">
+  <a class="mark" href="index.html">Ahmed Hassn</a>
+  <ul>
+    <li><a href="simservices.html">Simservices</a></li>
+    <li><a href="creative-motion.html" aria-current="page">Creative Motion</a></li>
+    <li><a href="techno-vision.html">Techno Vision</a></li>
+    <li><a href="ticoners.html">Ticoners</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="de/creative-motion.html" hreflang="de" lang="de">Deutsch</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-head">
+    <h1>Digital twins in the browser</h1>
+  </div>
+  <ol class="route" aria-label="From the whole city down to a single vehicle">
+    <li><b>Whole city</b><small>Start</small></li>
+    <li><b>Rashidiya Depot</b><small>Fly in</small></li>
+    <li><b>Metro</b><small>Fly in</small></li>
+    <li><b>Bus fleet</b><small>Orbit</small></li>
+    <li><b>eVTOL air taxi</b><small>Orbit</small></li>
+    <li><b>Infinity Bridge</b><small>Orbit</small></li>
+  </ol>
+</header>
+
+<main id="main">
+  <section class="about" aria-label="Role">
+    <p class="meta"><b>Creative Motion, Cairo and Dubai</b> Senior Unreal Engine developer and streaming specialist, on contract and part time, Mar 2023 to Apr 2024</p>
+    <div>
+      <p class="summary">Real-time Unreal applications that people open in a web browser, plus virtual production work with Aximmetry and VIVE Mars camera tracking.</p>
+      <ul class="duties">
+        <li>Architectural visualisation apps delivered through Pixel Streaming to web, desktop and mobile.</li>
+        <li>Unreal C++ plugins that automate lighting setups, the asset pipeline and cinematic scene layout.</li>
+        <li>Calibrating Aximmetry and VIVE Mars camera tracking, which cut virtual production turnaround by 25%.</li>
+        <li>CGI commercials, real-time architectural walkthroughs and interactive product configurators.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="projects">
+    <article class="project">
+      <div class="project-text">
+        <h2>RTA Dubai virtual museum</h2>
+        <p>A digital twin of Dubai's public transport that runs in a browser with nothing to install. You fly from the whole city down to single sites like Rashidiya Depot and the Metro, then orbit a bus, an eVTOL air taxi or the Infinity Bridge under a sun you can move. Floorplans, data cards and video walls all switch between Arabic (right to left) and English.</p>
+        <p class="stack">Unreal Engine, Pixel Streaming, WebRTC, GIS</p>
+      </div>
+      <div class="vids">
+        <button class="yt" data-id="BfXqCMl6VGw" aria-label="Play video: city-to-street fly-through at Rashidiya Depot">
+          <img src="https://i.ytimg.com/vi/BfXqCMl6VGw/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+        <button class="yt" data-id="WrGm5SZ8QtI" aria-label="Play video: orbiting and inspecting fleet vehicles">
+          <img src="https://i.ytimg.com/vi/WrGm5SZ8QtI/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+      </div>
+    </article>
+
+    <article class="project project--pipe">
+      <div class="project-text">
+        <h2>How the stream reaches a locked-down office</h2>
+        <p>Government and corporate networks block most peer-to-peer traffic, and every connected viewer needs a cloud GPU. This is the route I built so a photoreal Unreal scene could play in any browser.</p>
+        <dl class="figures">
+          <div><dt>Glass-to-glass latency</dt><dd>under 50&nbsp;ms</dd></div>
+          <div><dt>Virtual production turnaround, after Aximmetry and VIVE Mars tracking</dt><dd>25% shorter</dd></div>
+        </dl>
+      </div>
+      <ol class="route route--down">
+        <li><b>Browser</b><span>Opens a WebRTC session and sends touch, camera and UI events back over data channels.</span></li>
+        <li><b>Signalling</b><span>A Node.js WebSocket cluster negotiates the handshake and assigns the viewer a GPU machine.</span></li>
+        <li><b>TURN relay</b><span>Coturn servers in several regions carry the stream through firewalls, VPNs and symmetric NAT.</span></li>
+        <li><b>GPU instance</b><span>A headless Unreal build in Docker on AWS EC2 G4dn or G5. Machines start when people arrive and shut down when idle.</span></li>
+        <li><b>NVENC</b><span>Encodes H.264 at 8 to 15 Mbps with adaptive quality.</span></li>
+      </ol>
+    </article>
+  </div>
+</main>
+
+<nav class="pager" aria-label="Other employers">
+  <a href="simservices.html"><span>After this</span><b>Simservices</b></a>
+  <a class="next" href="techno-vision.html"><span>Before this</span><b>Techno Vision</b></a>
+</nav>
+
+<footer class="contact" id="contact">
+  <h2>Building a simulator, a digital twin or a real-time 3D product? Write to me.</h2>
+  <a class="email" href="mailto:se.ahmedhassn@email.com">se.ahmedhassn@email.com</a>
+  <ul class="links">
+    <li><a href="https://www.linkedin.com/in/ahmed-hassn-868233107/">LinkedIn</a></li>
+    <li><a href="https://github.com/seahmedhassn">GitHub</a></li>
+  </ul>
+  <p class="small">Düren, North Rhine-Westphalia. &copy; 2026 Ahmed Hassn</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

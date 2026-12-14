@@ -1,0 +1,102 @@
+/* Ticoners: printed flashcards on a jungle-green table, rounded type, colours taken from the app icons.
+   One idea: the hero is the card deck; tapping a card lifts it, the way the AR apps answer a card. */
+:root {
+  --bg: #f1f7f2;
+  --text: #1b2a20;
+  --muted: #4c5d51;
+  --jungle: #23784a;
+  --sun: #ffc53d;
+  --space: #4b2a86;
+  --accent: var(--jungle);
+  --focus: var(--text);
+  --line: rgba(27, 42, 32, .15);
+  --deep: #1b2a20;
+  --deep-muted: #bfd0c4;
+  --display: "Fredoka", "Archivo", system-ui, sans-serif;
+  --display-settings: "wdth" 100;
+  --display-weight: 600;
+}
+
+.table { background: var(--jungle); color: #fff; }
+.table .top a:hover, .table .top a[aria-current="page"] { text-decoration-color: var(--sun); }
+.table :focus-visible { outline-color: var(--sun); }
+
+.hero {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: center;
+  padding: 3rem var(--pad) 5rem;
+}
+.hero h1 { font-family: var(--display); font-weight: 600; font-size: clamp(2.8rem, 6vw, 5.6rem); line-height: .98; }
+.hero .meta { color: #eaf4ed; margin-top: 1.25rem; }
+.hero .meta b { color: #fff; }
+
+/* The deck */
+.deck { position: relative; display: flex; justify-content: center; padding-top: 1rem; min-height: 25rem; }
+.deck li { position: relative; width: clamp(9rem, 15vw, 12.5rem); margin: 0 -1.2rem; }
+.deck li:nth-child(1) { --tilt: -9deg; --lift: 1.2rem; }
+.deck li:nth-child(2) { --tilt: 0deg; --lift: 0rem; z-index: 1; }
+.deck li:nth-child(3) { --tilt: 9deg; --lift: 1.2rem; }
+.card {
+  display: grid; gap: .6rem; width: 100%; padding: .7rem .7rem 1rem; cursor: pointer;
+  background: #fff; color: var(--text); border: 0; border-radius: 1.1rem;
+  box-shadow: 0 .25rem 0 rgba(0, 0, 0, .18);
+  font: 600 1.15rem/1.2 var(--display); text-align: center;
+  transform: translateY(var(--lift)) rotate(var(--tilt));
+  transition: transform .3s cubic-bezier(.3, 1.4, .5, 1);
+}
+.card img { width: 100%; aspect-ratio: 1; border-radius: .7rem; object-fit: cover; }
+.card:hover { transform: translateY(calc(var(--lift) - .4rem)) rotate(var(--tilt)); }
+.card[aria-expanded="true"] { transform: translateY(-1.6rem) rotate(0deg) scale(1.06); }
+.deck li:has(.card[aria-expanded="true"]) { z-index: 2; }
+.bubble {
+  display: none; position: absolute; left: 50%; top: calc(100% + 1.4rem); transform: translateX(-50%);
+  width: min(17rem, 85vw); z-index: 3;
+  background: var(--sun); color: var(--text); border-radius: 1rem; padding: .85rem 1rem; line-height: 1.4; font-size: .95rem;
+}
+.bubble::before {
+  content: ""; position: absolute; left: 50%; top: -.55rem; margin-left: -.6rem;
+  border: .6rem solid transparent; border-top: 0; border-bottom-color: var(--sun);
+}
+.card[aria-expanded="true"] + .bubble { display: block; }
+.bubble a { text-decoration-color: var(--text); font-weight: 600; }
+.bubble :focus-visible { outline-color: var(--text); }
+.card { position: relative; }
+.card[aria-expanded="true"] { z-index: 2; }
+
+/* Page body */
+.about .meta b { color: var(--text); }
+.play { --play: var(--jungle); }
+
+/* Winning Warriors: its own contained room, in the wood tones of the game's lobby */
+.lobby { background: #2b1f17; color: #f3ead9; padding: 5rem var(--pad); }
+.lobby .project h2 { color: #fff; }
+.lobby .stack, .lobby .figures dt { color: #d4c4aa; }
+.lobby .figures dd { color: #e8b04a; }
+.lobby :focus-visible { outline-color: #e8b04a; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .deck { min-height: 22rem; }
+}
+@media (max-width: 520px) {
+  .deck li { width: 7.4rem; margin: 0 -.8rem; }
+  .deck { min-height: 17rem; }
+  /* On phones the note hangs from the whole deck, not one card, so it never runs off screen */
+  .deck li { position: static; }
+  .deck:has(.card[aria-expanded="true"]) { min-height: 26rem; }
+  .bubble { top: 15.5rem; width: min(19rem, 90vw); }
+  .bubble::before { display: none; }
+  .hero { padding-bottom: 2rem; }
+  .card { font-size: 1rem; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1a13; --text: #e2ede5; --muted: #a6b9ac; --jungle: #1b5e39;
+    --focus: #e2ede5; --line: rgba(226, 237, 229, .14);
+    --deep: #16241b; --deep-text: #e2ede5; --deep-muted: #a6b9ac;
+  }
+  /* cards and bubbles are printed objects: they keep dark ink on light stock */
+  .card, .bubble, .bubble a { color: #1b2a20; }
+  .bubble a { text-decoration-color: #1b2a20; }
+  .bubble :focus-visible { outline-color: #1b2a20; }
+}

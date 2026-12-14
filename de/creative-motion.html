@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Digitale Zwillinge im Browser bei Creative Motion, Ahmed Hassn</title>
+<meta name="description" content="Ein im Browser gestreamter digitaler Zwilling des öffentlichen Verkehrs in Dubai und das Pixel-Streaming-Setup dahinter, entwickelt von Ahmed Hassn bei Creative Motion.">
+<link rel="alternate" hreflang="en" href="https://seahmedhassn.github.io/creative-motion.html">
+<link rel="alternate" hreflang="de" href="https://seahmedhassn.github.io/de/creative-motion.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../css/creative-motion.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Zum Inhalt</a>
+
+<nav class="top" aria-label="Hauptmenü">
+  <a class="mark" href="index.html">Ahmed Hassn</a>
+  <ul>
+    <li><a href="simservices.html">Simservices</a></li>
+    <li><a href="creative-motion.html" aria-current="page">Creative Motion</a></li>
+    <li><a href="techno-vision.html">Techno Vision</a></li>
+    <li><a href="ticoners.html">Ticoners</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+    <li><a href="../creative-motion.html" hreflang="en" lang="en">English</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-head">
+    <h1>Digitale Zwillinge im Browser</h1>
+  </div>
+  <ol class="route" aria-label="Von der ganzen Stadt bis zu einem einzelnen Fahrzeug">
+    <li><b>Ganze Stadt</b><small>Start</small></li>
+    <li><b>Rashidiya Depot</b><small>Anflug</small></li>
+    <li><b>Metro</b><small>Anflug</small></li>
+    <li><b>Busflotte</b><small>Umkreisen</small></li>
+    <li><b>eVTOL-Lufttaxi</b><small>Umkreisen</small></li>
+    <li><b>Infinity Bridge</b><small>Umkreisen</small></li>
+  </ol>
+</header>
+
+<main id="main">
+  <section class="about" aria-label="Rolle">
+    <p class="meta"><b>Creative Motion, Kairo und Dubai</b> Senior Unreal-Engine-Entwickler und Streaming-Spezialist, auf Vertragsbasis in Teilzeit, März 2023 bis Apr. 2024</p>
+    <div>
+      <p class="summary">Echtzeit-Anwendungen in Unreal, die man im Webbrowser öffnet, dazu virtuelle Produktion mit Aximmetry und VIVE-Mars-Kameratracking.</p>
+      <ul class="duties">
+        <li>Apps für Architekturvisualisierung, per Pixel Streaming ausgeliefert an Web, Desktop und Mobile.</li>
+        <li>Unreal-C++-Plugins, die Lichtsetups, die Asset-Pipeline und den Aufbau filmischer Szenen automatisieren.</li>
+        <li>Kalibrierung von Aximmetry und VIVE-Mars-Kameratracking, wodurch die Durchlaufzeit der virtuellen Produktion um 25&nbsp;% sank.</li>
+        <li>CGI-Werbespots, Architekturrundgänge in Echtzeit und interaktive Produktkonfiguratoren.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="projects">
+    <article class="project">
+      <div class="project-text">
+        <h2>Virtuelles Museum der RTA Dubai</h2>
+        <p>Ein digitaler Zwilling des öffentlichen Verkehrs in Dubai, der ohne Installation im Browser läuft. Man fliegt von der ganzen Stadt bis zu einzelnen Orten wie dem Rashidiya Depot und der Metro und umkreist dann einen Bus, ein eVTOL-Lufttaxi oder die Infinity Bridge unter einer Sonne, die sich verschieben lässt. Grundrisse, Datenkarten und Videowände wechseln zwischen Arabisch (von rechts nach links) und Englisch.</p>
+        <p class="stack">Unreal Engine, Pixel Streaming, WebRTC, GIS</p>
+      </div>
+      <div class="vids">
+        <button class="yt" data-id="BfXqCMl6VGw" aria-label="Video abspielen: Flug von der Stadt bis auf die Straße am Rashidiya Depot">
+          <img src="https://i.ytimg.com/vi/BfXqCMl6VGw/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+        <button class="yt" data-id="WrGm5SZ8QtI" aria-label="Video abspielen: Fahrzeuge der Flotte umkreisen und ansehen">
+          <img src="https://i.ytimg.com/vi/WrGm5SZ8QtI/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+      </div>
+    </article>
+
+    <article class="project project--pipe">
+      <div class="project-text">
+        <h2>Wie der Stream in ein abgeschottetes Büro kommt</h2>
+        <p>Behörden- und Firmennetze blockieren den meisten Peer-to-Peer-Verkehr, und jeder Zuschauer braucht eine Cloud-GPU. Über diesen Weg, den ich gebaut habe, läuft eine fotorealistische Unreal-Szene in jedem Browser.</p>
+        <dl class="figures">
+          <div><dt>Latenz von Glas zu Glas</dt><dd>unter 50&nbsp;ms</dd></div>
+          <div><dt>Durchlaufzeit der virtuellen Produktion nach Aximmetry- und VIVE-Mars-Tracking</dt><dd>25&nbsp;% kürzer</dd></div>
+        </dl>
+      </div>
+      <ol class="route route--down">
+        <li><b>Browser</b><span>Öffnet eine WebRTC-Sitzung und sendet Touch-, Kamera- und UI-Ereignisse über Datenkanäle zurück.</span></li>
+        <li><b>Signalisierung</b><span>Ein Node.js-WebSocket-Cluster handelt den Handshake aus und weist dem Zuschauer eine GPU-Maschine zu.</span></li>
+        <li><b>TURN-Relay</b><span>Coturn-Server in mehreren Regionen leiten den Stream durch Firewalls, VPNs und symmetrisches NAT.</span></li>
+        <li><b>GPU-Instanz</b><span>Ein Headless-Unreal-Build in Docker auf AWS EC2 G4dn oder G5. Maschinen starten, wenn Leute kommen, und fahren im Leerlauf herunter.</span></li>
+        <li><b>NVENC</b><span>Kodiert H.264 mit 8 bis 15 Mbit/s und adaptiver Qualität.</span></li>
+      </ol>
+    </article>
+  </div>
+</main>
+
+<nav class="pager" aria-label="Weitere Arbeitgeber">
+  <a href="simservices.html"><span>Danach</span><b>Simservices</b></a>
+  <a class="next" href="techno-vision.html"><span>Davor</span><b>Techno Vision</b></a>
+</nav>
+
+<footer class="contact" id="contact">
+  <h2>Sie planen einen Simulator, einen digitalen Zwilling oder ein Echtzeit-3D-Produkt? Schreiben Sie mir.</h2>
+  <a class="email" href="mailto:se.ahmedhassn@email.com">se.ahmedhassn@email.com</a>
+  <ul class="links">
+    <li><a href="https://www.linkedin.com/in/ahmed-hassn-868233107/">LinkedIn</a></li>
+    <li><a href="https://github.com/seahmedhassn">GitHub</a></li>
+  </ul>
+  <p class="small">Düren, Nordrhein-Westfalen. &copy; 2026 Ahmed Hassn</p>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>
