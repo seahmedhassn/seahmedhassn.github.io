@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Masterpläne zum Begehen, Techno Vision, Ahmed Hassn</title>
+<meta name="description" content="Digitale Immobilienzwillinge für Tablets und Smartphones, ein Stadtbahn-Zwilling und Architekturrundgänge, entwickelt von Ahmed Hassn in Unreal Engine bei Techno Vision.">
+<link rel="alternate" hreflang="en" href="https://seahmedhassn.github.io/techno-vision.html">
+<link rel="alternate" hreflang="de" href="https://seahmedhassn.github.io/de/techno-vision.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../css/techno-vision.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Zum Inhalt</a>
+
+<nav class="top" aria-label="Hauptmenü">
+  <a class="mark" href="index.html">Ahmed Hassn</a>
+  <ul>
+    <li><a href="simservices.html">Simservices</a></li>
+    <li><a href="creative-motion.html">Creative Motion</a></li>
+    <li><a href="techno-vision.html" aria-current="page">Techno Vision</a></li>
+    <li><a href="ticoners.html">Ticoners</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+    <li><a href="../techno-vision.html" hreflang="en" lang="en">English</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="plan">
+    <div class="photo">
+      <img src="../Images/web/technovision_villa.jpg" width="1280" height="720" alt="Eine Familie spielt im Garten einer modernen Villa in einem Immobilienzwilling von Techno Vision. Oben ist der Tageszeit-Regler der App zu sehen.">
+      <div class="shade" aria-hidden="true"></div>
+      <label class="clock" hidden><span>Tageszeit</span><input type="range" min="360" max="1320" step="10" value="1060"><output>17:40</output></label>
+    </div>
+    <div class="titleblock">
+      <h1>Masterpläne zum Begehen</h1>
+      <p><b>Techno &lt;Vision&gt;, Gizeh</b>Senior Unreal-Engine-Entwickler</p>
+      <p><b>Apr. 2021</b>bis März 2023</p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="about" aria-label="Rolle">
+    <p class="meta"><b>Meine Aufgaben</b> Digitale Zwillinge für Immobilien und Verkehr</p>
+    <div>
+      <p class="summary">Interaktive Zwillinge von Wohnanlagen, Masterplänen und einer Stadtbahnlinie, für Vertriebsteams auf Tablets und für Kunden im Browser per Pixel Streaming.</p>
+      <ul class="duties">
+        <li>Leitung der Entwicklung interaktiver VR-Simulationen und digitaler Zwillinge, für Rettungstraining ebenso wie für Immobilienmarketing.</li>
+        <li>Aufbau der Pixel-Streaming-Server, mit denen Kunden schwere 3D-Masterpläne in einem normalen Browser auf schwacher Hardware öffnen.</li>
+        <li>Abstimmung von Open-World-Level-Streaming, LOD-Hierarchien und Shaderkosten für eine stabile Framerate auf jedem Zielgerät.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="projects">
+    <article class="project" id="tablet">
+      <div class="project-text">
+        <h2>Immobilienzwillinge, die auf dem Tablet laufen</h2>
+        <p>Vertriebsteams geben Käufern ein Tablet oder Smartphone in die Hand und lassen sie offline durch eine ganze Wohnanlage gehen. Ich habe die Touch-Steuerung geschrieben (Pinch-Zoom, Orbit mit zwei Fingern, eine Grundriss-Minikarte, antippbare Hotspots) und die Live-Auswahl für Oberflächen und Wohneinheiten. CAD- und BIM-Modelle wurden zu mobilen Meshes mit gebackenen Lightmaps und ASTC-Texturen reduziert.</p>
+        <dl class="figures">
+          <div><dt>Framerate auf iOS und Android</dt><dd>60 fps</dd></div>
+          <div><dt>Spitzenspeicher</dt><dd>unter 400&nbsp;MB</dd></div>
+          <div><dt>Draw Calls pro Frame</dt><dd>unter 100</dd></div>
+        </dl>
+      </div>
+      <div class="vids">
+        <button class="yt" data-id="9mSJo6saKeA" aria-label="Video abspielen: Immobilienrundgang auf dem Smartphone">
+          <img src="https://i.ytimg.com/vi/9mSJo6saKeA/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+        <button class="yt" data-id="H7_xWeUp3k0" aria-label="Video abspielen: Masterplan der Neuen Hauptstadt auf dem Smartphone">
+          <img src="https://i.ytimg.com/vi/H7_xWeUp3k0/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+        <button class="yt" data-id="D_-rmRa1JRc" aria-label="Video abspielen: interaktive Optionen auf dem Smartphone">
+          <img src="https://i.ytimg.com/vi/D_-rmRa1JRc/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+      </div>
+    </article>
+
+    <article class="project" id="lrt">
+      <div class="project-text">
+        <h2>Stadtbahn und die Neue Verwaltungshauptstadt</h2>
+        <p>Ein Zwilling der regionalen LRT-Linie. Er wechselt zwischen der Ansicht im Stadtmaßstab und einem einzelnen Zug: Wagenphysik, automatische Stationsanfahrten, Weichentechnik und Fahrgastströme, mit Streaming und LODs, die die Framerate in der ganzen Stadt stabil halten.</p>
+        <p class="stack">Unreal Engine, GIS, Level-Streaming, eigene Shader</p>
+      </div>
+      <div class="vids vids--1">
+        <button class="yt" data-id="zw-K6CQe-Cg" aria-label="Video abspielen: digitaler Zwilling der LRT">
+          <img src="https://i.ytimg.com/vi/zw-K6CQe-Cg/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+      </div>
+    </article>
+
+    <article class="project" id="tours">
+      <div class="project-text">
+        <h2>Lake-West und weitere Architekturrundgänge</h2>
+        <p>Rundgänge für Bauträger wie die Wohnanlage Lake-West in Sheikh Zayed, mit wandernder Sonne, austauschbaren Innenausstattungen, Überflügen über den Masterplan und MetaHuman-Guides. Die Beleuchtung übernimmt Lumen.</p>
+        <p class="stack">UE5, Lumen, Raytracing, MetaHuman</p>
+      </div>
+      <div class="vids">
+        <button class="yt" data-id="NoNnJi4eGPY" aria-label="Video abspielen: Rundgang durch Lake-West">
+          <img src="https://i.ytimg.com/vi/NoNnJi4eGPY/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+        <button class="yt" data-id="FrR3FsioJYw" aria-label="Video abspielen: Überblick über die Zwillinge von Techno Vision">
+          <img src="https://i.ytimg.com/vi/FrR3FsioJYw/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+        <button class="yt" data-id="qZTstP0c9og" aria-label="Video abspielen: Architekturvisualisierung">
+          <img src="https://i.ytimg.com/vi/qZTstP0c9og/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        </button>
+      </div>
+    </article>
+  </div>
+</main>
+
+<nav class="pager" aria-label="Weitere Arbeitgeber">
+  <a href="creative-motion.html"><span>Danach</span><b>Creative Motion</b></a>
+  <a class="next" href="ticoners.html"><span>Davor</span><b>Ticoners</b></a>
+</nav>
+
+<footer class="contact" id="contact">
+  <h2>Sie planen einen Simulator, einen digitalen Zwilling oder ein Echtzeit-3D-Produkt? Schreiben Sie mir.</h2>
+  <a class="email" href="mailto:se.ahmedhassn@email.com">se.ahmedhassn@email.com</a>
+  <ul class="links">
+    <li><a href="https://www.linkedin.com/in/ahmed-hassn-868233107/">LinkedIn</a></li>
+    <li><a href="https://github.com/seahmedhassn">GitHub</a></li>
+  </ul>
+  <p class="small">Düren, Nordrhein-Westfalen. &copy; 2026 Ahmed Hassn</p>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>
