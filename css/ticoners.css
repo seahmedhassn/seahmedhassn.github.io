@@ -30,7 +30,7 @@
 .hero .meta b { color: #fff; }
 
 /* The deck */
-.deck { position: relative; display: flex; justify-content: center; padding-top: 1rem; min-height: 25rem; }
+.deck { position: relative; display: flex; align-items: flex-start; justify-content: center; padding-top: 1rem; min-height: 25rem; }
 .deck li { position: relative; width: clamp(9rem, 15vw, 12.5rem); margin: 0 -1.2rem; }
 .deck li:nth-child(1) { --tilt: -9deg; --lift: 1.2rem; }
 .deck li:nth-child(2) { --tilt: 0deg; --lift: 0rem; z-index: 1; }
@@ -82,8 +82,8 @@
   .deck { min-height: 17rem; }
   /* On phones the note hangs from the whole deck, not one card, so it never runs off screen */
   .deck li { position: static; }
-  .deck:has(.card[aria-expanded="true"]) { min-height: 26rem; }
-  .bubble { top: 15.5rem; width: min(19rem, 90vw); }
+  .deck:has(.card[aria-expanded="true"]) { min-height: 24rem; }
+  .bubble { top: 13.5rem; width: min(19rem, 90vw); }
   .bubble::before { display: none; }
   .hero { padding-bottom: 2rem; }
   .card { font-size: 1rem; }

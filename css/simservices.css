@@ -63,11 +63,14 @@
 @keyframes arrive { from { opacity: 0; transform: translateY(-.3em); } }
 
 /* The same rope runs down the project list as a spine */
-.projects { position: relative; padding-left: calc(var(--pad) + 2.5rem); }
+.projects { position: relative; padding-top: 8rem; padding-left: calc(var(--pad) + 2.5rem); --steel: #3b4750; }
 .projects::before {
-  content: ""; position: absolute; top: 0; bottom: 4rem;
+  content: ""; position: absolute; top: calc(122px - 2rem); bottom: 4rem;
   left: calc(var(--pad) - 1px); width: 4px; background: var(--rope); border-radius: 2px;
 }
+/* The helicopter from the hero photo, cut out. Its hoist point is at (90px, 122px) at this size, so the rope leaves it there. */
+.heli { position: absolute; top: -2rem; left: calc(var(--pad) + 1px - 90px); width: 14rem; height: auto; pointer-events: none; }
+.rope-hook { position: absolute; bottom: .5rem; left: calc(var(--pad) + 1px - 1.05rem); width: 2.1rem; height: 3.5rem; color: var(--steel); }
 
 @media (max-width: 760px) {
   :root { --band: 1.784; --cy: .38; --drop: 4.25rem; --top-h: var(--nav-h, 5.4rem); }
@@ -81,4 +84,5 @@
 
 @media (prefers-color-scheme: dark) {
   :root { --bg: #0e1a22; --text: #e3e9ed; --muted: #9fb0bc; --accent: #ff6a33; --focus: #e3e9ed; }
+  .projects { --steel: #9aa6ae; }
 }

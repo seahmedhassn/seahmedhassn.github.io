@@ -1,5 +1,5 @@
 /* Techno Vision: an architect's site plan. Drafting film, graphite linework, cobalt markers,
-   wide lettering. One idea: the hero has the apps' time of day slider, so visitors can move the sun. */
+   wide lettering. One idea: the hero has the apps' time of day slider, moving through real frames of the app. */
 :root {
   --bg: #f4f5f2;
   --text: #24282b;
@@ -19,18 +19,11 @@
 
 .plan { position: relative; margin: 0 var(--pad); border: 1.5px solid var(--text); }
 .photo { position: relative; }
-.photo img {
-  display: block; width: 100%; height: auto;
-  filter: brightness(var(--sun, 1)) saturate(var(--sat, 1));
-}
-
-/* Time of day: a warm wash for golden hour, a blue one for night. script.js sets the four values. */
-.shade, .shade::after { position: absolute; inset: 0; pointer-events: none; }
-.shade {
-  background: linear-gradient(rgb(255 150 70 / var(--warm, 0)), rgb(255 105 40 / calc(var(--warm, 0) * .5)));
-  mix-blend-mode: soft-light;
-}
-.shade::after { content: ""; background: rgb(40 62 170 / var(--night, 0)); mix-blend-mode: multiply; }
+.photo img { display: block; width: 100%; height: auto; }
+/* Real frames from the app at 11:09, 17:08, 18:23 and 22:00, stacked; script.js fades each in as the slider
+   passes its time. Without JavaScript the dusk frame shows. */
+.photo img + img { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: var(--o, 0); }
+.photo img[data-t="1028"], .photo img[data-t="1103"] { --o: 1; }
 
 .clock {
   position: absolute; left: 1.25rem; top: 1.25rem; z-index: 2;
