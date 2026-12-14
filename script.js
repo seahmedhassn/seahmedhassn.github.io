@@ -33,23 +33,52 @@ document.querySelectorAll('[data-toggle-group]').forEach(group => {
   }));
 });
 
-// Techno Vision: the time of day slider from the apps. Minutes since midnight map to light settings,
-// read between these stops: [minute, brightness, saturation, warm wash, night wash]. 17:40 is the photo as shot.
+// Techno Vision: the time of day slider from the apps. Each stacked frame fades in between the
+// previous frame's time and its own (minutes since midnight, read off the app's clock in the frame).
 const clock = document.querySelector('.clock');
 if (clock) {
-  const stops = [[360, .6, .8, .35, .35], [450, .9, .95, .25, .05], [540, 1, 1, 0, 0], [1060, 1, 1, 0, 0],
-    [1110, .93, 1.15, .5, 0], [1170, .62, .9, .3, .35], [1260, .38, .7, .05, .62], [1320, .32, .65, 0, .7]];
-  const input = clock.querySelector('input'), out = clock.querySelector('output'), photo = clock.parentElement;
-  const names = ['--sun', '--sat', '--warm', '--night'];
+  const input = clock.querySelector('input'), out = clock.querySelector('output');
+  const frames = [...clock.parentElement.querySelectorAll('img[data-t]')];
+  let prev = +input.min;
+  const spans = frames.map(f => { const s = [prev, +f.dataset.t]; prev = s[1]; return s; });
   const set = () => {
     const m = +input.value;
-    const i = Math.max(1, stops.findIndex(s => s[0] >= m));
-    const [a, b] = [stops[i - 1], stops[i]], f = (m - a[0]) / (b[0] - a[0]);
-    names.forEach((n, k) => photo.style.setProperty(n, (a[k + 1] + (b[k + 1] - a[k + 1]) * f).toFixed(3)));
+    frames.forEach((f, i) => {
+      const [a, b] = spans[i];
+      f.style.setProperty('--o', Math.min(1, Math.max(0, (m - a) / (b - a))).toFixed(3));
+    });
     out.textContent = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
     input.setAttribute('aria-valuetext', out.textContent);
   };
   input.addEventListener('input', set);
   set();
   clock.hidden = false;
+}
+
+// Colour mode: the button forces light or dark by switching the site's own dark-mode media rules on or off,
+// so each page keeps one dark block. With no saved choice the page follows the device.
+const themeBtn = document.querySelector('.theme');
+if (themeBtn) {
+  const sys = matchMedia('(prefers-color-scheme: dark)');
+  const rules = [];
+  for (const sheet of document.styleSheets) {
+    try { for (const r of sheet.cssRules) if (r.media && r.media.mediaText.includes('prefers-color-scheme: dark')) rules.push([r, r.media.mediaText]); }
+    catch { /* cross-origin font sheet */ }
+  }
+  const apply = mode => {
+    const dark = mode ? mode === 'dark' : sys.matches;
+    rules.forEach(([r, text]) => { r.media.mediaText = mode ? text.replace('(prefers-color-scheme: dark)', dark ? '(min-width: 0px)' : '(max-width: 0px)') : text; });
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    themeBtn.setAttribute('aria-pressed', dark);
+  };
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch {}
+  apply(saved);
+  themeBtn.addEventListener('click', () => {
+    saved = themeBtn.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', saved); } catch {}
+    apply(saved);
+  });
+  sys.addEventListener('change', () => { if (!saved) apply(null); });
+  themeBtn.hidden = false;
 }
